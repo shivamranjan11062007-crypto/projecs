@@ -29,6 +29,10 @@ app.use(methodOverride("_method"));
 app.engine("ejs", ejsMate);
 app.use(express.static(path.join(__dirname, "/public")));
 
+app.get("/", (req, res) => {
+    res.redirect("/listings");
+});
+
 const PORT = process.env.PORT || 8080;
 
 app.listen(PORT, () => {
