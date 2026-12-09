@@ -1,3 +1,7 @@
+const dns = require("dns");
+dns.setServers(["8.8.8.8", "8.8.4.4"]);
+
+
 if (process.env.NODE_ENV != "production") {
     require("dotenv").config();
 }
@@ -25,9 +29,11 @@ app.use(methodOverride("_method"));
 app.engine("ejs", ejsMate);
 app.use(express.static(path.join(__dirname, "/public")));
 
-app.listen(8080, () => {
-    console.log("server is listening to port 8080");
-})
+const PORT = process.env.PORT || 8080;
+
+app.listen(PORT, () => {
+    console.log(`server is listening to port ${PORT}`);
+});
 
 const sessionOptions = {
     secret: process.env.SECRET,
@@ -58,13 +64,11 @@ app.use((req, res, next) => {
     next();
 });
 
+const dbUrl = process.env.ATLASDB_URL;
 
-app.get("/", (req, res) => {
-    res.send("Hi, I am root");
-})
 
 async function main() {
-    await mongoose.connect('mongodb://127.0.0.1:27017/wanderlust');
+    await mongoose.connect(dbUrl);
 }
 main().then(() => {
     console.log("connected to database");
